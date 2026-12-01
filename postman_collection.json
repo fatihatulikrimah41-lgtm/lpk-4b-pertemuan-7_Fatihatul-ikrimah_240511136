@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "LKP 4B - Express + MongoDB Atlas (Pertemuan 7)",
+    "description": "Koleksi 5 endpoint pengujian CRUD untuk LKP 4B mata kuliah Pemrograman Berbasis Platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "itemId", "value": "" },
+    { "key": "itemIdHapus", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. POST - Tambah Item (Laptop)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data._id) {",
+              "  pm.collectionVariables.set('itemId', json.data._id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Laptop\",\n  \"harga\": 8000000,\n  \"kategori\": \"elektronik\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      }
+    },
+    {
+      "name": "2. POST - Tambah Item Kedua (Keyboard - untuk tes DELETE)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data._id) {",
+              "  pm.collectionVariables.set('itemIdHapus', json.data._id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Keyboard\",\n  \"harga\": 300000,\n  \"kategori\": \"elektronik\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      }
+    },
+    {
+      "name": "3. GET - Ambil Semua Item",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      }
+    },
+    {
+      "name": "4. GET - Ambil 1 Item by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. PUT - Update Harga Item",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"harga\": 7500000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. DELETE - Hapus Item Kedua",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemIdHapus}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemIdHapus}}"]
+        }
+      }
+    }
+  ]
+}
